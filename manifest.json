@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Coupang 评论记录助手",
-  "version": "1.6.1",
-  "description": "自动抓取并导出 Coupang 商品评论（支持中文翻译）",
+  "version": "1.8.3",
+  "description": "自动抓取并导出 Coupang 商品评论（含标题、完整选项、去重、兼容多子域）",
 
   "icons": {
-    "16": "16.png",
-    "48": "48.png",
-    "128": "128.png"
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
   },
 
   "permissions": ["storage"],
@@ -15,7 +15,7 @@
 
   "content_scripts": [
     {
-      "matches": ["https://www.coupang.com/vp/products/*"],
+      "matches": ["https://*.coupang.com/vp/products/*"],
       "js": ["content.js"],
       "run_at": "document_end"
     }
@@ -25,5 +25,4 @@
     "default_popup": "popup.html",
     "default_title": "Coupang 评论助手"
   }
-
 }
