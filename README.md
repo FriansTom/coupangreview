@@ -46,16 +46,3 @@
 
 MIT License
 
----
-
-### 💡 给作者的小建议（上传前）：
-
-在您通过 Git 提交代码前，请确保 `popup.js` 中的 `exportToCSV` 函数已经加入了解决 Excel 乱码的 `\ufeff` 代码。
-
-**如果您准备好更新 GitHub 了，下一步您可以：**
-
-* 将上述内容保存为 `README.md`。
-* 使用 `git commit -m "docs: update README for v1.8.3"` 提交。
-* 执行 `git push` 推送到远程仓库。
-
-需要我为您进一步修改 README 中的某些功能描述吗？
