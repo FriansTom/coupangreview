@@ -1,0 +1,50 @@
+body {
+  margin: 0;
+  background: #f6f7f9;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+header, nav, [class*="Header"], [class*="header"], [class*="Gnb"], [class*="gnb"], [class*="Footer"], [class*="footer"], [class*="Category"] {
+  display: none !important;
+}
+.ProductList_productList__kfbKM {
+  display: block !important;
+  max-width: 1120px;
+  padding: 20px;
+  margin: 0 auto;
+}
+.ProductList_productList__kfbKM > ul {
+  display: grid !important;
+  grid-template-columns: repeat(4, 250px);
+  gap: 18px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  align-items: start;
+}
+li[class*="ProductUnit_productUnit"] {
+  width: 250px;
+  list-style: none;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  padding: 8px;
+}
+.ProductUnit_productImage__Mqcg1 img {
+  width: 100%;
+  height: 210px;
+  object-fit: contain;
+  display: block;
+}
+.ProductUnit_productInfo__1l0il {
+  padding: 0 4px;
+}
+.ProductUnit_productNameV2__cV9cw {
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 4px 0;
+}
+.PriceArea_priceArea__NntJz {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111;
+}

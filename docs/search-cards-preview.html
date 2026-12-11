@@ -1,0 +1,88 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <title>Coupang Lens search card preview</title>
+    <link rel="stylesheet" href="../src/content/styles.css">
+    <style>
+      body { margin: 0; background: #f6f7f9; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+      .grid { max-width: 1120px; margin: 0 auto; padding: 28px 20px; display: grid; grid-template-columns: repeat(4, 250px); gap: 18px; align-items: start; }
+      .product { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 8px; }
+      .image { height: 210px; border-radius: 8px; background: linear-gradient(145deg, #eef2f7, #dfe6ef); display: grid; place-items: center; }
+      .image img { width: 128px; height: 128px; opacity: .85; }
+      .name { font-size: 12px; line-height: 1.45; margin: 8px 4px 4px; color: #111; min-height: 35px; }
+      .price { font-size: 15px; font-weight: 800; color: #111; margin: 0 4px 8px; }
+      .meta { font-size: 10px; color: #6b7280; margin: 0 4px 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="grid" id="grid"></div>
+    <script>
+      const demo = [
+        { title: "나리몽 키즈 아동 어린이 유아 네발 자전거 14인치 16인치, 핑크", price: "169,000원", seller: "쿠팡", brand: "나리몽", big: "#128", small: "#12", parent: "≈4.8万 人", sku: "≈1.2万 单", listed: "2024-03-18", rating: "4.5", reviews: "83" },
+        { title: "밸런스바이크 와이벨로 주니어 아기 영유아 연습 자전거 YVOLUTION", price: "101,170원", seller: "쿠팡", brand: "YVOLUTION", big: "#342", small: "#8", parent: "≈9,200 人", sku: "≈4,600 单", listed: "2023-11-02", rating: "4.5", reviews: "28" },
+        { title: "옐로우콘 아동용 데크 네발 보조 바퀴 자전거, 퍼플, 45.7cm", price: "135,210원", seller: "쿠팡", brand: "옐로우콘", big: "#56", small: "#4", parent: "≈1.2万 人", sku: "≈3,000 单", listed: "2022-07-21", rating: "4.0", reviews: "551" },
+        { title: "2026 삼천리 캐치티니핑 하츄핑 18인치 어린이 아동 자전거", price: "350,000원", seller: "삼천리", brand: "삼천리", big: "#89", small: "#6", parent: "≈7,600 人", sku: "≈7,600 单", listed: "2023-04-09", rating: "4.8", reviews: "214" }
+      ];
+      const fields = [
+        ["seller", "卖家"], ["brand", "品牌"],
+        ["bigCategoryName", "大分类"], ["smallCategoryName", "小分类"],
+        ["searchRank", "搜索排名"], ["adFlag", "广告位"],
+        ["parentSales30d", "父体30天"], ["skuSales30d", "SKU 30天"], ["price", "价格"],
+        ["listedAt", "上架"], ["rating", "评分"], ["reviewCount", "评论"]
+      ];
+      const grid = document.getElementById("grid");
+      for (const item of demo) {
+        const product = document.createElement("div");
+        product.className = "product";
+        product.innerHTML = `
+          <div class="image"><img src="../icons/icon128.png" alt=""></div>
+          <div class="cl-search-card cl-light">
+            <div class="cl-search-head">
+              <span class="cl-search-brand"><i></i>Coupang Lens</span>
+              <span class="cl-search-flags"><span class="cl-flag rank">自然 #1</span></span>
+              <span class="cl-search-status done">已补全</span>
+            </div>
+            <div class="cl-search-grid"></div>
+            <div class="cl-search-foot">
+              <button class="cl-rank-btn" type="button">趋势</button>
+              <button class="cl-open-link" type="button">详情</button>
+            </div>
+          </div>
+          <div class="name"></div>
+          <div class="price"></div>
+          <div class="meta">무료배송 · 내일 도착 · 로켓배송</div>`;
+        product.querySelector(".name").textContent = item.title;
+        product.querySelector(".price").textContent = item.price;
+        const values = {
+          seller: item.seller, brand: item.brand,
+          bigCategoryName: "스포츠/레저", smallCategoryName: "자전거",
+          searchRank: "#1", adFlag: "自然",
+          parentSales30d: item.parent, skuSales30d: item.sku, price: item.price,
+          listedAt: item.listed, rating: item.rating, reviewCount: item.reviews
+        };
+        const g = product.querySelector(".cl-search-grid");
+        for (const [key, label] of fields) {
+          const field = document.createElement("div");
+          field.className = "cl-search-field";
+          const l = document.createElement("span");
+          l.className = "cl-search-label";
+          l.textContent = label;
+          const v = document.createElement("b");
+          const linkKeys = ["bigCategoryName", "smallCategoryName", "parentSales30d", "skuSales30d", "rating", "reviewCount"];
+          v.className = "cl-search-value" +
+            (["parentSales30d", "skuSales30d"].includes(key) ? " est" : "") +
+            (linkKeys.includes(key) ? " link" : "");
+          v.textContent = values[key];
+          field.appendChild(l);
+          field.appendChild(v);
+          g.appendChild(field);
+        }
+        grid.appendChild(product);
+      }
+    </script>
+  </body>
+</html>
+
+
+

@@ -1,28 +1,81 @@
 {
   "manifest_version": 3,
-  "name": "Coupang 评论记录助手",
-  "version": "1.8.3",
-  "description": "自动抓取并导出 Coupang 商品评论（含标题、完整选项、去重、兼容多子域）",
-
-  "icons": {
-    "16": "icons/16.png",
-    "48": "icons/48.png",
-    "128": "icons/128.png"
+  "name": "Coupang Lens · 酷澎选品助手",
+  "version": "0.9.1",
+  "description": "在 Coupang 商品详情页和搜索页查看卖家、品牌、类目排名、近30天购买、价格、上架时间、评分与评论，并本地保存选品库。",
+  "minimum_chrome_version": "110",
+  "permissions": [
+    "tabs",
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "downloads",
+    "offscreen",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.coupang.com/*",
+    "https://m.coupang.com/*",
+    "https://translate.googleapis.com/*",
+    "https://api.mymemory.translated.net/*",
+    "https://api.deepseek.com/*",
+    "https://api.openai.com/*",
+    "https://api.siliconflow.cn/*",
+    "https://api.moonshot.cn/*",
+    "https://openrouter.ai/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
   },
-
-  "permissions": ["storage"],
-  "host_permissions": ["https://*.coupang.com/*"],
-
+  "action": {
+    "default_title": "Coupang Lens",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
   "content_scripts": [
     {
-      "matches": ["https://*.coupang.com/vp/products/*"],
-      "js": ["content.js"],
-      "run_at": "document_end"
+      "matches": [
+        "https://www.coupang.com/*",
+        "https://m.coupang.com/*"
+      ],
+      "js": [
+        "src/core/parser.js",
+        "src/content/content.js"
+      ],
+      "css": [
+        "src/content/styles.css"
+      ],
+      "run_at": "document_idle"
     }
-  ],
-
-  "action": {
-    "default_popup": "popup.html",
-    "default_title": "Coupang 评论助手"
-  }
+  ]
 }
+
+
+
+
+
+
+
+
+
+
+
+
+

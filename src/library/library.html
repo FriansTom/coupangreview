@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coupang Lens · 选品库</title>
+    <link rel="stylesheet" href="library.css">
+    <link rel="stylesheet" href="../shared/light.css">
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <div class="eyebrow">COUPANG LENS · LIBRARY</div>
+            <h1>选品库</h1>
+            <p>所有「加入选品库」的商品和搜索批量记录都在这里。数据只保存在本机浏览器。</p>
+          </div>
+        </div>
+        <a class="back" href="https://www.coupang.com/" target="_blank" rel="noreferrer">打开 Coupang ↗</a>
+      </header>
+
+      <main>
+        <section class="toolbar card">
+          <label class="search-box">
+            <span class="search-ico">⌕</span>
+            <input id="searchInput" type="search" placeholder="搜索标题、品牌、卖家、商品 ID…">
+          </label>
+          <label class="control">
+            <span>排序</span>
+            <select id="sortSelect">
+              <option value="updated">最近更新</option>
+              <option value="trackedAsc">记录天数（少 → 多）</option>
+              <option value="trackedDesc">记录天数（多 → 少）</option>
+              <option value="sales">父体30天购买</option>
+              <option value="priceAsc">价格从低到高</option>
+              <option value="priceDesc">价格从高到低</option>
+              <option value="rank">自然排名</option>
+              <option value="reviews">评论数</option>
+            </select>
+          </label>
+          <label class="control">
+            <span>筛选</span>
+            <select id="filterSelect">
+              <option value="all">全部商品</option>
+              <option value="sales">有父体销量</option>
+              <option value="ad">广告商品</option>
+              <option value="natural">自然位商品</option>
+              <option value="missing">缺销量数据</option>
+              <option value="tracked">记录不足 7 天</option>
+            </select>
+          </label>
+          <label class="control">
+            <span>CSV 语言</span>
+            <select id="csvLang">
+              <option value="original">原文</option>
+              <option value="zh">中文</option>
+            </select>
+          </label>
+          <div class="toolbar-actions">
+            <button class="btn primary" id="exportCsvBtn" type="button">导出 CSV</button>
+            <button class="btn" id="exportJsonBtn" type="button">备份 JSON</button>
+            <label class="btn file-btn">恢复备份<input id="importFile" type="file" accept="application/json,.json"></label>
+          </div>
+        </section>
+
+        <section class="stats" id="stats"></section>
+
+        <section class="card table-card">
+          <div class="card-head">
+            <div>
+              <h2>全部商品</h2>
+              <span id="resultHint">正在读取本地选品库…</span>
+            </div>
+            <span class="hint" id="storageHint"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="product-table">
+              <thead>
+                <tr>
+                  <th>商品</th>
+                  <th>已记录</th>
+                  <th>卖家 / 品牌</th>
+                  <th>分类</th>
+                  <th>搜索排名</th>
+                  <th>父体30天</th>
+                  <th>SKU30天</th>
+                  <th>价格</th>
+                  <th>评分 / 评论</th>
+                  <th>更新时间</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="productBody"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="emptyState" hidden>
+            <div class="empty-mark">◎</div>
+            <p>选品库还是空的</p>
+            <span>在商品详情页点「加入选品库」，或在搜索页点「记录前100自然排名」。</span>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>本地 IndexedDB · 不上传云端</span>
+        <span id="versionLabel"></span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="restore-backdrop" id="restoreDialog" hidden>
+      <div class="restore-card" role="dialog" aria-modal="true" aria-labelledby="restoreTitle">
+        <h3 id="restoreTitle">恢复备份</h3>
+        <p id="restoreSummary">正在读取备份文件…</p>
+        <ul id="restoreDetail"></ul>
+        <label class="restore-check"><input type="checkbox" id="restoreSettings" checked> 同时恢复设置（不含 API Key）</label>
+        <div class="restore-actions">
+          <button class="btn" type="button" data-restore="cancel">取消</button>
+          <button class="btn" type="button" data-restore="merge">合并导入</button>
+          <button class="btn danger" type="button" data-restore="replace">覆盖恢复</button>
+        </div>
+        <small class="restore-note">合并：保留现有数据，同款商品用备份内容补全。<br>覆盖：先清空本机商品、趋势与评论，再写入备份。</small>
+      </div>
+    </div>
+
+    <script>
+      chrome.storage.local.get("cl:settings", (result) => {
+        const stored = (result && result["cl:settings"]) || {};
+        document.documentElement.dataset.theme = stored.theme === "dark" ? "dark" : "light";
+      });
+    </script>
+    <script src="library.js"></script>
+  </body>
+</html>

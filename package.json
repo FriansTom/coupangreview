@@ -1,0 +1,27 @@
+{
+  "name": "coupang-lens",
+  "version": "0.9.1",
+  "private": true,
+  "description": "Coupang product research browser extension (Manifest V3)",
+  "scripts": {
+    "test": "node test/parser.test.js && node test/background.test.js",
+    "preview": "node test/preview-server.js",
+    "check": "node --check src/core/parser.js && node --check src/content/content.js && node --check src/background.js && node --check src/popup/popup.js && node --check src/options/options.js && node --check src/history/history.js && node --check src/library/library.js && node --check src/reviews/reviews.js"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.6",
+    "jsdom": "^26.1.0"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,217 @@
+/* Shared light theme for extension pages (white + blue). */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f8ff;
+  --panel: #ffffff;
+  --line: #dbeafe;
+  --muted: #475569;
+  --muted-2: #64748b;
+  --ink: #0f172a;
+  --cyan: #2563eb;
+  --coral: #e11d48;
+  --green: #059669;
+  --amber: #b45309;
+  background: #f4f8ff;
+}
+html[data-theme="light"] body {
+  background:
+    radial-gradient(80% 45% at 8% 0%, rgba(37, 99, 235, .08), transparent 55%),
+    radial-gradient(60% 40% at 96% 5%, rgba(14, 165, 233, .05), transparent 55%),
+    linear-gradient(160deg, #f8fbff 0%, #eef5ff 60%, #f4f8ff 100%) !important;
+  color: #0f172a !important;
+}
+html[data-theme="light"] .logo {
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+}
+html[data-theme="light"] .logo::before { border-color: #2563eb; box-shadow: 0 0 14px rgba(37, 99, 235, .18); }
+html[data-theme="light"] .logo::after { background: #e11d48; }
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] .brand-copy,
+html[data-theme="light"] .item-title,
+html[data-theme="light"] .review-original,
+html[data-theme="light"] .summary-value,
+html[data-theme="light"] .keyword-word,
+html[data-theme="light"] .product-title,
+html[data-theme="light"] .card-head h2 { color: #0f172a !important; }
+html[data-theme="light"] .eyebrow,
+html[data-theme="light"] .brand-copy .eyebrow { color: #2563eb !important; }
+html[data-theme="light"] p,
+html[data-theme="light"] small,
+html[data-theme="light"] .hero p,
+html[data-theme="light"] .stat-label,
+html[data-theme="light"] .item-meta,
+html[data-theme="light"] .summary-label,
+html[data-theme="light"] .summary-sub,
+html[data-theme="light"] .keyword-count,
+html[data-theme="light"] .keyword-samples,
+html[data-theme="light"] .review-date,
+html[data-theme="light"] .review-option,
+html[data-theme="light"] .card-head span,
+html[data-theme="light"] .hint { color: #64748b !important; }
+html[data-theme="light"] .version,
+html[data-theme="light"] footer,
+html[data-theme="light"] .note { color: #64748b !important; }
+html[data-theme="light"] .status {
+  background: #eff6ff !important;
+  border-color: #dbeafe !important;
+  color: #334155 !important;
+}
+html[data-theme="light"] .stat,
+html[data-theme="light"] .item,
+html[data-theme="light"] .card,
+html[data-theme="light"] .controls,
+html[data-theme="light"] .summary-card,
+html[data-theme="light"] .row,
+html[data-theme="light"] .review-item,
+html[data-theme="light"] .chart,
+html[data-theme="light"] .hint-block,
+html[data-theme="light"] .empty {
+  background: #ffffff !important;
+  border-color: #dbeafe !important;
+  color: #0f172a !important;
+}
+html[data-theme="light"] .item:hover { background: #f8fbff !important; }
+html[data-theme="light"] .btn,
+html[data-theme="light"] .link,
+html[data-theme="light"] .segmented,
+html[data-theme="light"] .theme-select,
+html[data-theme="light"] select,
+html[data-theme="light"] input,
+html[data-theme="light"] .field input,
+html[data-theme="light"] .suffix-input input,
+html[data-theme="light"] .search-control input {
+  background: #ffffff !important;
+  border-color: #dbeafe !important;
+  color: #0f172a !important;
+}
+html[data-theme="light"] .btn:hover { background: #eff6ff !important; border-color: #bfdbfe !important; }
+html[data-theme="light"] .btn.primary { background: #2563eb !important; border-color: #2563eb !important; color: #fff !important; }
+html[data-theme="light"] .btn.primary:hover { background: #1d4ed8 !important; }
+html[data-theme="light"] .segmented button.active { background: #dbeafe !important; color: #1d4ed8 !important; }
+html[data-theme="light"] .keyword-chip {
+  background: #eff6ff !important; border-color: #dbeafe !important; color: #1e3a8a !important;
+}
+html[data-theme="light"] .keyword-chip b { color: #2563eb !important; }
+html[data-theme="light"] .review-translation {
+  color: #0369a1 !important; border-left-color: #93c5fd !important;
+}
+html[data-theme="light"] .rating-track { background: #e2e8f0 !important; }
+html[data-theme="light"] .rating-fill { background: linear-gradient(90deg, #2563eb, #38bdf8) !important; }
+html[data-theme="light"] .rating-fill.low { background: linear-gradient(90deg, #e11d48, #f97316) !important; }
+html[data-theme="light"] .note {
+  background: #eff6ff !important; border-color: #dbeafe !important;
+}
+html[data-theme="light"] .note b { color: #1e3a8a !important; }
+html[data-theme="light"] .toast { background: #ffffff !important; border-color: #bfdbfe !important; color: #1e3a8a !important; }
+html[data-theme="light"] table th,
+html[data-theme="light"] table td { border-color: #e2e8f0 !important; }
+html[data-theme="light"] table td { color: #1e293b !important; }
+html[data-theme="light"] table td:first-child { color: #1d4ed8 !important; }
+html[data-theme="light"] table th { color: #64748b !important; }
+html[data-theme="light"] .chart-empty { color: #64748b !important; }
+html[data-theme="light"] .switch,
+html[data-theme="light"] .theme-select { color: #0f172a !important; }
+html[data-theme="light"] .row input[type="checkbox"] { background: #e2e8f0 !important; border-color: #cbd5e1 !important; }
+html[data-theme="light"] .row input[type="checkbox"]:checked { background: #bfdbfe !important; border-color: #60a5fa !important; }
+html[data-theme="light"] .row input[type="checkbox"]:checked::after { background: #2563eb !important; }
+html[data-theme="light"] .review-more { color: #64748b !important; }
+html[data-theme="light"] .back,
+html[data-theme="light"] footer a { color: #64748b !important; }
+html[data-theme="light"] .back:hover,
+html[data-theme="light"] footer a:hover { color: #2563eb !important; }
+html[data-theme="light"] .hint,
+html[data-theme="light"] .about p,
+html[data-theme="light"] .row small,
+html[data-theme="light"] .card-head span,
+html[data-theme="light"] .card-head .hint {
+  color: #475569 !important;
+}
+html[data-theme="light"] .hint {
+  background: #eff6ff !important;
+  border-color: #dbeafe !important;
+}
+html[data-theme="light"] .hint b { color: #1e3a8a !important; }
+html[data-theme="light"] .card-head span,
+html[data-theme="light"] .row small { color: #64748b !important; }
+html[data-theme="light"] .review-item .review-original,
+html[data-theme="light"] .review-item .keyword-word,
+html[data-theme="light"] .keyword-row .keyword-word { color: #0f172a !important; }
+html[data-theme="light"] .review-item .review-date,
+html[data-theme="light"] .review-item .review-option,
+html[data-theme="light"] .review-item .review-more,
+html[data-theme="light"] .keyword-row .keyword-count,
+html[data-theme="light"] .keyword-row .keyword-samples { color: #64748b !important; }
+html[data-theme="light"] .review-item .review-translation { color: #0369a1 !important; }
+html[data-theme="light"] .review-item .review-rating { color: #b45309 !important; }
+html[data-theme="light"] .review-item .review-rating.bad { color: #be123c !important; }
+html[data-theme="light"] .ai-block { background: #f8fbff !important; border-color: #dbeafe !important; }
+html[data-theme="light"] .ai-block li,
+html[data-theme="light"] .ai-block p,
+html[data-theme="light"] .ai-result { color: #334155 !important; }
+html[data-theme="light"] .ai-summary { color: #0f172a !important; }
+html[data-theme="light"] .ai-block li b { color: #0f172a !important; }
+html[data-theme="light"] .product-table tr:hover td { background: #f8fbff !important; }
+html[data-theme="light"] .product-meta,
+html[data-theme="light"] .cat,
+html[data-theme="light"] .muted { color: #64748b !important; }
+html[data-theme="light"] .cat b { color: #0f172a !important; }
+html[data-theme="light"] .rank { color: #0369a1 !important; }
+html[data-theme="light"] .rank.ad { color: #b45309 !important; }
+html[data-theme="light"] .mini { color: #475569 !important; }
+html[data-theme="light"] .mini:hover { color: #1d4ed8 !important; border-color: #93c5fd !important; }
+html[data-theme="light"] .stat strong { color: #0f172a !important; }
+html[data-theme="light"] .product-img { background: #eef5ff !important; }
+
+/* 0.6.0: restore dialog + tracked column */
+html[data-theme="light"] .restore-backdrop { background: rgba(15, 23, 42, .32) !important; }
+html[data-theme="light"] .restore-card {
+  background: #ffffff !important;
+  border-color: #dbeafe !important;
+  box-shadow: 0 30px 80px rgba(15, 23, 42, .18) !important;
+}
+html[data-theme="light"] .restore-card h3 { color: #0f172a !important; }
+html[data-theme="light"] .restore-card p { color: #475569 !important; }
+html[data-theme="light"] .restore-card ul,
+html[data-theme="light"] .restore-note { color: #64748b !important; }
+html[data-theme="light"] .restore-check { color: #475569 !important; }
+html[data-theme="light"] .tracked b { color: #0f172a !important; }
+html[data-theme="light"] .tracked span { color: #64748b !important; }
+html[data-theme="light"] .tracked.fresh b { color: #047857 !important; }
+html[data-theme="light"] .tracked.stale b { color: #b45309 !important; }
+
+/* 0.7.0: history product picker */
+html[data-theme="light"] .picker-current { background: #ffffff !important; border-color: #dbe4f0 !important; color: #0f172a !important; }
+html[data-theme="light"] .picker-current:hover { border-color: #7dd3fc !important; }
+html[data-theme="light"] .picker-sub { color: #64748b !important; }
+html[data-theme="light"] .picker-caret { color: #94a3b8 !important; }
+html[data-theme="light"] .picker-panel { background: #ffffff !important; border-color: #dbe4f0 !important; box-shadow: 0 20px 44px rgba(15, 23, 42, .16) !important; }
+html[data-theme="light"] .picker-search { background: #f8fafc !important; border-color: #dbe4f0 !important; color: #0f172a !important; }
+html[data-theme="light"] .picker-tools,
+html[data-theme="light"] .picker-check { color: #64748b !important; }
+html[data-theme="light"] .picker-item { color: #0f172a !important; }
+html[data-theme="light"] .picker-item:hover { background: #f1f5f9 !important; }
+html[data-theme="light"] .picker-item.active { background: #e0f2fe !important; box-shadow: inset 0 0 0 1px #7dd3fc !important; }
+html[data-theme="light"] .picker-item small,
+html[data-theme="light"] .picker-empty { color: #64748b !important; }
+html[data-theme="light"] .banner { background: #fffbeb !important; border-color: #fcd34d !important; }
+html[data-theme="light"] .banner b { color: #92400e !important; }
+html[data-theme="light"] .banner span { color: #64748b !important; }
+html[data-theme="light"] .warn { background: #fef2f2 !important; border-color: #fecaca !important; color: #475569 !important; }
+html[data-theme="light"] .warn b { color: #b91c1c !important; }
+html[data-theme="light"] .diag-row span { color: #64748b !important; }
+html[data-theme="light"] .diag-row b { color: #0f172a !important; }
+html[data-theme="light"] .diag-row.warn-row b { color: #b45309 !important; }
+
+/* 0.8.1: history 页「当前商品」卡可点击跳转 */
+html[data-theme="light"] .summary-card-link { color: #0f172a !important; }
+html[data-theme="light"] .summary-card-link:hover { background: #f2f8ff !important; border-color: #93c5fd !important; }
+html[data-theme="light"] .summary-card-link:hover .summary-value { color: #1d4ed8 !important; }
+html[data-theme="light"] .summary-card-link .summary-link-hint { color: #94a3b8 !important; }
+html[data-theme="light"] .summary-card-link:hover .summary-link-hint { color: #1d4ed8 !important; }
+
+/* 通用：带 hidden 的元素必须真的隐藏。
+   页面自己的 .picker-panel{display:flex} / .banner{display:flex} 会覆盖
+   浏览器默认的 [hidden]{display:none}，导致面板一打开就关不掉。 */
+[hidden] { display: none !important; }

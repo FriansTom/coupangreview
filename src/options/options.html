@@ -1,0 +1,237 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coupang Lens 设置</title>
+    <link rel="stylesheet" href="options.css">
+  <link rel="stylesheet" href="../shared/light.css"></head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="eyebrow">COUPANG LENS · SETTINGS</div>
+          <h1>选品助手设置</h1>
+          <p>控制页面注入、自动补全、类目排名和本地数据。所有数据只保存在这台电脑的浏览器里。</p>
+        </div>
+        <span class="version" id="versionLabel"></span>
+      </header>
+
+      <main>
+        <div class="banner" id="restoreHint" hidden>
+          <div>
+            <b>本地库是空的，但检测到自动备份</b>
+            <span id="restoreHintText">正在读取备份信息…</span>
+          </div>
+          <label class="btn file-btn">导入这个备份<input id="restoreHintFile" type="file" accept="application/json,.json"></label>
+        </div>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>数据安全</h2>
+            <span>选品库和趋势都只存在本机</span>
+          </div>
+          <div class="warn">
+            <b>升级请用扩展页的「重新加载」，不要卸载。</b>
+            选品库、趋势快照存在浏览器分配给这个扩展的独立空间里；卸载扩展，或换一个文件夹重新加载，等于换了一个新库，旧数据不会自己跟过来。
+          </div>
+          <div class="data-row">
+            <div><b>每日自动备份到下载文件夹</b><small id="autoBackupHint">正在读取…</small></div>
+            <button class="btn" id="autoBackupBtn" type="button">立即备份</button>
+          </div>
+          <div class="data-row">
+            <div><b>数据体检</b><small id="diagHint">正在读取本地数据库…</small></div>
+            <button class="btn" id="diagBtn" type="button">刷新</button>
+          </div>
+          <div class="diag" id="diagBody" hidden></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>显示</h2>
+            <span>页面上的呈现方式</span>
+          </div>
+          <label class="row">
+            <div><b>启用插件</b><small>关闭后不读取页面，也不注入任何内容。</small></div>
+            <input type="checkbox" data-setting="enabled">
+          </label>
+          <label class="row">
+            <div><b>界面主题</b><small>浅色为白色 + 蓝色；深色为夜间模式。修改后刷新 Coupang 页面生效。</small></div>
+            <select class="theme-select" data-setting="theme">
+              <option value="light">白色 + 蓝色</option>
+              <option value="dark">深色</option>
+            </select>
+          </label>
+          <label class="row">
+            <div><b>详情页右侧面板</b><small>在商品详情页显示完整的选品数据面板。</small></div>
+            <input type="checkbox" data-setting="showPanel">
+          </label>
+          <label class="row">
+            <div><b>打开商品页时提示「该商品已记录」</b><small>已在选品库里的商品会弹出提示，并显示已经跟踪了多少天，方便快速跳过已记录的商品页。</small></div>
+            <input type="checkbox" data-setting="notifyRecorded">
+          </label>
+          <label class="row">
+            <div><b>SKU 选项下方显示分 SKU 销量</b><small>在商品页「颜色 / 尺寸」选项区下面插一张小卡，按选项列出近30天购买人数的估算。右侧面板里始终保留完整版。</small></div>
+            <input type="checkbox" data-setting="inlineSkuCard">
+          </label>
+          <label class="row">
+            <div><b>搜索页主图下方卡片</b><small>在每个商品主图下方注入卖家、品牌、排名、销量等字段。</small></div>
+            <input type="checkbox" data-setting="showCards">
+          </label>
+          <label class="row">
+            <div><b>翻译服务</b><small>Google 翻译通常更自然；如果网络访问不了 translate.googleapis.com，会自动回退到 MyMemory。</small></div>
+            <select class="theme-select" data-setting="translationProvider">
+              <option value="google">Google 翻译（推荐）</option>
+              <option value="mymemory">MyMemory</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>采集与评论</h2>
+            <span>请求频率越高，越容易被 Coupang 限流</span>
+          </div>
+          <label class="row">
+            <div><b>自动补全商品详情</b><small>卡片进入视口后，读取该商品的详情页以补全卖家、品牌、30天购买等字段。</small></div>
+            <input type="checkbox" data-setting="autoEnrich">
+          </label>
+          <label class="row">
+            <div><b>尝试读取首条评论日期（实验性）</b><small>仅用于代理“上架时间”。该接口未公开，可能返回 404；失败时显示“未公开”，不影响其他字段。</small></div>
+            <input type="checkbox" data-setting="probeFirstReview">
+          </label>
+          <div class="grid-2">
+            <label class="field">
+              <span>每页最多处理商品数</span>
+              <input type="number" min="1" max="120" step="1" data-setting="maxCards">
+            </label>
+            <label class="field">
+              <span>详情并发数</span>
+              <input type="number" min="1" max="4" step="1" data-setting="concurrency">
+            </label>
+            <label class="field">
+              <span>详情缓存（小时）</span>
+              <input type="number" min="1" max="168" step="1" data-setting="cacheHours">
+            </label>
+            <label class="field">
+              <span>评论采集页数（0 = 全部可加载页）</span>
+              <input type="number" min="0" max="100" step="1" data-setting="reviewPages">
+            </label>
+            <label class="field">
+              <span>评论最多保存条数（0 = 不限制）</span>
+              <input type="number" min="0" max="2000" step="10" data-setting="maxReviews">
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>估算模型</h2>
+            <span>没有官方销量时的降级方案</span>
+          </div>
+          <label class="row">
+            <div><b>评论转化率</b><small>评论增速 ÷ 转化率 = 估算销量。仅在没有“近30天购买”信号时生效。</small></div>
+            <div class="suffix-input"><input type="number" min="0.2" max="20" step="0.1" data-setting="reviewRate"><span>%</span></div>
+          </label>
+          <div class="hint">
+            <b>当前口径：</b>父体优先使用 Coupang 商品页“한 달간 N명 이상 구매했어요”对应的精确购买人数；
+            SKU 销量 = 父体 ÷ 在售选项数，属于均分估算。类目排名来自热销列表位置，过滤广告后计算。
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>AI 评论分析</h2>
+            <span>可选，不填也能用关键词分析</span>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              <span>OpenAI-compatible Endpoint</span>
+              <input type="text" data-setting="aiEndpoint" placeholder="https://api.deepseek.com/chat/completions">
+            </label>
+            <label class="field">
+              <span>模型</span>
+              <input type="text" data-setting="aiModel" placeholder="deepseek-chat">
+            </label>
+            <label class="field">
+              <span>API Key（只保存在本机浏览器）</span>
+              <input type="password" data-setting="aiApiKey" placeholder="sk-...">
+            </label>
+          </div>
+          <div class="hint">
+            支持 OpenAI-compatible 接口：DeepSeek、OpenAI、Ollama（本机 <code>http://localhost:11434/v1/chat/completions</code>）。
+            API Key 仅保存在本机 <code>chrome.storage.local</code>；调用 AI 时评论内容会发送到该 Endpoint。
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>本地数据</h2>
+            <span>选品库、价格历史、评论与设置</span>
+          </div>
+          <div class="data-row">
+            <div><b>导出全部数据</b><small>一个 JSON 文件带走商品、趋势快照、评论和设置（不含 API Key），可在另一台电脑恢复。</small></div>
+            <button class="btn" id="exportJson" type="button">导出 JSON</button>
+          </div>
+          <div class="data-row">
+            <div><b>导入 / 恢复备份</b><small>先预览备份内容，再选择「合并」或「覆盖恢复」，不会自动删除现有商品。</small></div>
+            <label class="btn file-btn">选择备份文件<input id="importFile" type="file" accept="application/json,.json"></label>
+          </div>
+          <div class="data-row danger">
+            <div><b>清空本地数据</b><small>删除全部商品、价格历史和采集记录，无法撤销。建议先导出备份。</small></div>
+            <button class="btn danger" id="clearData" type="button">清空数据</button>
+          </div>
+        </section>
+
+        <section class="card about">
+          <div class="card-head">
+            <h2>数据说明</h2>
+            <span>请在使用前了解</span>
+          </div>
+          <p><b>页面公开：</b>标题、价格、品牌、卖家（部分为“쿠팡”）、评分、评论数、类目路径、近30天购买人数。</p>
+          <p><b>计算得出：</b>大类/小类排名（类目热销列表位置）、SKU 销量（均分）、上架时间（首评日期代理）。</p>
+          <p><b>无法保证：</b>Coupang 不公开 SKU 级真实销量和上架日期，本插件不会伪造官方数据；所有估算值在界面标注“估算”。</p>
+          <p>Coupang Lens 与 Coupang 官方无关。请遵守 Coupang 的服务条款，控制访问频率，仅用于个人选品研究。</p>
+        </section>
+      </main>
+
+      <footer>
+        <span id="saveState">设置自动保存</span>
+        <button class="btn" id="resetSettings" type="button">恢复默认设置</button>
+      </footer>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="restore-backdrop" id="restoreDialog" hidden>
+      <div class="restore-card" role="dialog" aria-modal="true" aria-labelledby="restoreTitle">
+        <h3 id="restoreTitle">恢复备份</h3>
+        <p id="restoreSummary">正在读取备份文件…</p>
+        <ul id="restoreDetail"></ul>
+        <label class="restore-check"><input type="checkbox" id="restoreSettings" checked> 同时恢复设置（不含 API Key）</label>
+        <div class="restore-actions">
+          <button class="btn" type="button" data-restore="cancel">取消</button>
+          <button class="btn" type="button" data-restore="merge">合并导入</button>
+          <button class="btn danger" type="button" data-restore="replace">覆盖恢复</button>
+        </div>
+        <small class="restore-note">合并：保留现有数据，同款商品用备份内容补全，重复快照自动跳过。<br>覆盖：先清空本机商品、趋势与评论，再完整写入备份（换新电脑时用）。</small>
+      </div>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

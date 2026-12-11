@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coupang Lens · 评论分析</title>
+    <link rel="stylesheet" href="reviews.css">
+  <link rel="stylesheet" href="../shared/light.css"></head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <div class="eyebrow">COUPANG LENS · REVIEWS</div>
+          <h1>评论分析</h1>
+          <p id="productLine">正在读取本地评论…</p>
+        </div>
+        <a class="back" id="productLink" href="https://www.coupang.com/" target="_blank" rel="noreferrer">打开商品页 ↗</a>
+      </header>
+
+      <main>
+        <section class="controls">
+          <label class="control product-control">
+            <span>商品</span>
+            <select id="productSelect"></select>
+          </label>
+          <div class="control">
+            <span>筛选</span>
+            <div class="segmented" id="ratingTabs">
+              <button type="button" data-filter="all" class="active">全部</button>
+              <button type="button" data-filter="good">好评 4–5</button>
+              <button type="button" data-filter="bad">差评 1–2</button>
+            </div>
+          </div>
+          <label class="control search-control">
+            <span>搜索评论</span>
+            <input id="searchInput" type="search" placeholder="输入中文或韩语关键词">
+          </label>
+          <button class="btn primary" id="translateBtn" type="button">翻译全部</button>
+          <button class="btn" id="exportBtn" type="button">导出翻译表格</button>
+        </section>
+
+        <section class="language-bar">
+          <span class="language-label">显示语言</span>
+          <div class="segmented" id="langTabs">
+            <button type="button" data-lang="ko">原文</button>
+            <button type="button" data-lang="zh" class="active">中文</button>
+            <button type="button" data-lang="both">双语</button>
+          </div>
+          <span class="language-state" id="languageState"></span>
+        </section>
+
+        <section class="summary" id="summary"></section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>评分分布</h2>
+              <span id="ratingSub">本地已保存评论</span>
+            </div>
+            <span class="hint" id="reviewCountHint"></span>
+          </div>
+          <div class="rating-bars" id="ratingBars"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div><h2>高频关键词</h2><span id="allKeywordsSub">全部评论 · 按出现该词的评论数排序，可点击筛选</span></div>
+          </div>
+          <div class="keyword-cloud" id="allKeywords"></div>
+        </section>
+
+        <section class="insights">
+          <div class="card insight-card good">
+            <div class="card-head">
+              <div><h2>好评点</h2><span>评分 4–5 的评论</span></div>
+            </div>
+            <div class="keyword-list" id="goodKeywords"></div>
+          </div>
+          <div class="card insight-card bad">
+            <div class="card-head">
+              <div><h2>差评点</h2><span>评分 1–2 的评论</span></div>
+            </div>
+            <div class="keyword-list" id="badKeywords"></div>
+          </div>
+        </section>
+
+        <section class="card ai-card">
+          <div class="card-head">
+            <div>
+              <h2>AI 深度分析</h2>
+              <span>调用你配置的 OpenAI-compatible 模型，总结好评/差评/需求/机会</span>
+            </div>
+            <div class="ai-actions">
+              <button class="btn primary" id="aiBtn" type="button">AI 分析</button>
+              <button class="btn" id="exportAiBtn" type="button" hidden>导出 AI 报告</button>
+            </div>
+          </div>
+          <div class="ai-result" id="aiResult">
+            <div class="ai-empty">在设置里填写 AI Endpoint、模型和 API Key 后，点「AI 分析」。也可以使用本机 Ollama，免费且不需要 Key。</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>评论明细</h2>
+              <span id="tableSub">原文 + 中文翻译</span>
+            </div>
+            <span class="hint" id="translateState"></span>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+          <div class="empty" id="emptyState" hidden>
+            <div class="empty-mark">◎</div>
+            <h3>还没有评论数据</h3>
+            <p>回到 Coupang 商品详情页，点击右侧面板里的「评论分析 / 翻译」，插件会滚动到评论区读取当前页面评论。</p>
+            <a id="emptyProductLink" href="https://www.coupang.com/" target="_blank" rel="noreferrer">去商品页 ↗</a>
+          </div>
+        </section>
+
+        <div class="note">
+          <b>翻译说明：</b>默认使用 Google 翻译，失败自动回退 MyMemory，会把评论文本发送到对应服务；两者都失败时保留韩语原文，不影响关键词分析。
+          <b>关键词说明：</b>使用浏览器分词（Intl.Segmenter）统计，韩语/中文都会做停用词过滤；关键词按“出现该词的评论数”计数，不是简单词频。
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="reviews.js"></script>
+  </body>
+</html>
+

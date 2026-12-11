@@ -1,0 +1,106 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coupang Lens</title>
+    <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="../shared/light.css"></head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span></span></div>
+        <div class="brand-copy">
+          <div class="eyebrow">COUPANG LENS</div>
+          <h1>酷澎选品助手</h1>
+        </div>
+        <span class="version" id="versionLabel"></span>
+      </div>
+      <div class="status" id="status">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">正在识别当前页面…</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="stats">
+        <div class="stat">
+          <span class="stat-label">已采集</span>
+          <strong id="statTotal">0</strong>
+          <small>商品</small>
+        </div>
+        <div class="stat">
+          <span class="stat-label">今日新增</span>
+          <strong id="statToday">0</strong>
+          <small>商品</small>
+        </div>
+        <div class="stat">
+          <span class="stat-label">品牌覆盖</span>
+          <strong id="statBrands">0</strong>
+          <small>个</small>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button class="btn primary" id="refreshBtn" type="button">
+          <span class="ico">↻</span>刷新当前页
+        </button>
+        <button class="btn" id="exportBtn" type="button">
+          <span class="ico">↓</span>导出 CSV
+        </button>
+        <button class="btn" id="trendBtn" type="button">
+          <span class="ico">∿</span>趋势
+        </button>
+        <button class="btn" id="optionsBtn" type="button">
+          <span class="ico">⚙</span>设置
+        </button>
+      </section>
+
+      <label class="csv-lang">
+        <span>CSV 内容语言</span>
+        <select id="csvLang">
+          <option value="original">原文（韩语）</option>
+          <option value="zh">中文翻译</option>
+        </select>
+      </label>
+
+      <section class="recent">
+        <div class="section-head">
+          <h2>最近采集</h2>
+          <div class="head-links">
+            <button class="link" id="libraryBtn" type="button">选品库</button>
+            <button class="link" id="allBtn" type="button">JSON</button>
+          </div>
+        </div>
+        <div class="list" id="recentList">
+          <div class="empty" id="emptyState">
+            <div class="empty-mark">◎</div>
+            <p>还没有采集记录</p>
+            <span>打开 Coupang 商品页或搜索页，插件会自动记录。</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>本地存储 · 不上传数据</span>
+      <a id="openCoupang" href="https://www.coupang.com/" target="_blank" rel="noreferrer">打开 Coupang ↗</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

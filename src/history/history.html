@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coupang Lens · 历史趋势</title>
+    <link rel="stylesheet" href="history.css">
+  <link rel="stylesheet" href="../shared/light.css"></head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="eyebrow">COUPANG LENS · HISTORY</div>
+          <h1>历史趋势</h1>
+          <p>按日 / 周 / 月 / 年查看价格、近30天购买、评论、评分和搜索排名。数据来自你实际访问商品时的本地快照。</p>
+        </div>
+        <a class="back" href="https://www.coupang.com/" target="_blank" rel="noreferrer">打开 Coupang ↗</a>
+      </header>
+
+      <main>
+        <section class="controls">
+          <div class="control product-control">
+            <span>选择商品 · <b id="libraryHint">正在读取本地选品库…</b></span>
+            <div class="picker" id="picker">
+              <button class="picker-current" id="pickerCurrent" type="button">
+                <span class="picker-name" id="pickerName">正在读取商品…</span>
+                <span class="picker-sub" id="pickerSub"></span>
+                <span class="picker-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="picker-panel" id="pickerPanel" hidden>
+                <input class="picker-search" id="pickerInput" type="search" autocomplete="off" spellcheck="false"
+                       placeholder="搜索标题 / 品牌 / 商品ID / SKU">
+                <div class="picker-tools">
+                  <label class="picker-check"><input type="checkbox" id="onlyWithSnapshots"> 只看有快照的商品</label>
+                  <span id="pickerMeta"></span>
+                </div>
+                <div class="picker-items" id="pickerItems"></div>
+              </div>
+            </div>
+          </div>
+          <div class="control">
+            <span>时间粒度</span>
+            <div class="segmented" id="periodTabs">
+              <button type="button" data-period="day">按日</button>
+              <button type="button" data-period="week" class="active">按周</button>
+              <button type="button" data-period="month">按月</button>
+              <button type="button" data-period="year">按年</button>
+            </div>
+          </div>
+          <label class="control">
+            <span>图表指标</span>
+            <select id="metricSelect">
+              <option value="parentSales30d">近30天购买人数</option>
+              <option value="price">价格</option>
+              <option value="reviewCount">评论数</option>
+              <option value="rating">评分</option>
+              <option value="searchRank">搜索自然排名</option>
+              <option value="smallRank">小类排名</option>
+            </select>
+          </label>
+          <button class="btn primary" id="exportBtn" type="button">导出明细 CSV</button>
+        </section>
+
+        <section class="summary" id="summary"></section>
+
+        <section class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h2 id="chartTitle">近30天购买人数</h2>
+              <span id="chartSub">按周聚合</span>
+            </div>
+            <span class="hint" id="chartHint"></span>
+          </div>
+          <div class="chart" id="chart"></div>
+        </section>
+
+        <section class="card table-card">
+          <div class="card-head">
+            <div>
+              <h2>周期明细</h2>
+              <span id="tableSub">每个周期取最后一次快照</span>
+            </div>
+            <span class="hint" id="tableCount"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>周期</th>
+                  <th>快照数</th>
+                  <th>价格</th>
+                  <th>近30天购买</th>
+                  <th>评论数</th>
+                  <th>评分</th>
+                  <th>小类排名</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="emptyState" hidden>
+            <div class="empty-mark">◎</div>
+            <h3 id="emptyTitle">还没有足够的历史快照</h3>
+            <p id="emptyText">打开这个商品的详情页一次，插件会记录第一条；之后每周/每月再打开一次，就会形成趋势。</p>
+            <a href="https://www.coupang.com/" target="_blank" rel="noreferrer">去打开 Coupang ↗</a>
+          </div>
+        </section>
+
+        <div class="note">
+          <b>口径提醒：</b>“近30天购买”是 Coupang 商品页给出的滚动30天购买人数，不是插件统计的成交件数；按日/周/月聚合时取该周期最后一次快照，适合看趋势，不等同于精确的周销量/月销量。SKU 销量是父体按在售选项均分的估算。
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="history.js"></script>
+  </body>
+</html>
+
+
+
